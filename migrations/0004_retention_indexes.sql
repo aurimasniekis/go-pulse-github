@@ -1,6 +1,6 @@
 -- Indexes for the retention sweep.
 -- Deleting a webhook_inbox row runs the ON DELETE SET NULL action on observations.inbox_id. Without an index on the
--- child column every deleted inbox row scanned all observations. Infra may create observations_inbox by hand as a
+-- child column every deleted inbox row scanned all observations. An operator may create observations_inbox by hand as a
 -- stopgap, so it keeps this exact name and every statement here is IF NOT EXISTS.
 CREATE INDEX IF NOT EXISTS observations_inbox ON observations (inbox_id);
 

@@ -16,7 +16,7 @@ Releases are published as `ghcr.io/aurimasniekis/pulse-github` and `docker.io/au
 linux/amd64 and linux/arm64. In production, pin a version by digest and verify it:
 
 ```sh
-gh attestation verify oci://ghcr.io/aurimasniekis/pulse-github:0.1.0 --repo aurimasniekis/go-pulse-github
+gh attestation verify oci://ghcr.io/aurimasniekis/pulse-github:0.1.1 --repo aurimasniekis/go-pulse-github
 ```
 :::
 
