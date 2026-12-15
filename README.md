@@ -146,7 +146,7 @@ The Pulse SDK requires Go 1.27.4. See [CONTRIBUTING.md](CONTRIBUTING.md).
 
 ## Status
 
-**Release 0.1.0**, the first release; every release is listed in [CHANGELOG.md](CHANGELOG.md). Verified in this
+**Release 0.1.1**; every release is listed in [CHANGELOG.md](CHANGELOG.md). Verified in this
 repository: unit and integration tests (including an embedded nats-server in
 operator mode with Pulse v0.1.7's `EVENTS` configuration and permissions, and a webhook → SQLite → SDK → JetStream run
 across a NATS outage), an end-to-end run against the real `pulsed` 0.1.7 image, and the image running read-only as
