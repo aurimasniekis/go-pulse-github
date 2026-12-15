@@ -5,6 +5,14 @@ versioning: [SemVer](https://semver.org/spec/v2.0.0.html), see [docs/releasing.m
 
 ## [Unreleased]
 
+### Fixed
+- The retention sweep no longer holds the database writer for the whole sweep. A large backlog of expired webhook
+  deliveries could keep it busy for hours, closing webhook admission (503) and pausing the pollers. Deleting a
+  delivery cleared `observations.inbox_id` with a scan of all observations; a new migration adds the
+  `observations_inbox` index, and indexes for the inbox retention queries. The sweep now runs in batches of up to
+  2,000 rows, each in its own short transaction, releases the writer between batches, stops between batches when the
+  service shuts down, and logs one line per sweep with all deleted counts.
+
 ### Changed
 - Bump `go-pulse` to v0.1.7 and Go to 1.27.4 (module, CI and image).
 
