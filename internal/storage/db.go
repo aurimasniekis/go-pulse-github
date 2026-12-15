@@ -28,6 +28,8 @@ type DB struct {
 	path string
 	w    *sql.DB
 	r    *sql.DB
+
+	afterSweepBatch func() // test hook: runs after each committed sweep batch
 }
 
 // Options configure Open.

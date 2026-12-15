@@ -5,8 +5,24 @@ versioning: [SemVer](https://semver.org/spec/v2.0.0.html), see [docs/releasing.m
 
 ## [Unreleased]
 
+## [0.1.1] - 2026-12-15
+
+### Upgrading
+- No configuration changes. Migration `0004_retention_indexes` adds indexes at startup; this is fast.
+- The first retention sweep then works through any backlog of expired webhook deliveries in short batches. Webhooks
+  are accepted throughout.
+
+### Fixed
+- The retention sweep no longer holds the database writer for the whole sweep. A large backlog of expired webhook
+  deliveries could keep it busy for hours, closing webhook admission (503) and pausing the pollers. Deleting a
+  delivery cleared `observations.inbox_id` with a scan of all observations; a new migration adds the
+  `observations_inbox` index, and indexes for the inbox retention queries. The sweep now runs in batches of up to
+  2,000 rows, each in its own short transaction, releases the writer between batches, stops between batches when the
+  service shuts down, and logs one line per sweep with all deleted counts.
+
 ### Changed
 - Bump `go-pulse` to v0.1.7 and Go to 1.27.4 (module, CI and image).
+- Bump Go to 1.27.5 (module, CI and image).
 
 ### Security
 - GO-2026-6859 (`net/http`), fixed by Go 1.27.4. Reachable: the webhook receiver is an HTTP server.
@@ -41,5 +57,6 @@ First release.
 - One active process per state database; no high availability.
 - Delivery is at least once: consumers deduplicate by event ID.
 
-[Unreleased]: https://github.com/aurimasniekis/go-pulse-github/compare/v0.1.0...HEAD
+[Unreleased]: https://github.com/aurimasniekis/go-pulse-github/compare/v0.1.1...HEAD
+[0.1.1]: https://github.com/aurimasniekis/go-pulse-github/compare/v0.1.0...v0.1.1
 [0.1.0]: https://github.com/aurimasniekis/go-pulse-github/releases/tag/v0.1.0

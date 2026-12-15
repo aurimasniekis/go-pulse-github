@@ -133,3 +133,26 @@ lose data. Accepting them without durable storage would be worse.
 
 **Consequences.** Pulse outages are absorbed up to the disk budget. Storage alerts are critical, because a closed
 admission means lost webhooks unless they are redelivered.
+
+## ADR-0009: The retention sweep runs in bounded batches
+
+**Status:** accepted
+
+**Context.** The retention sweep ran all its statements in one write transaction. SQLite has one writer, so a sweep
+over a large backlog (made worse by a foreign-key action without an index on its child column) held the writer long
+enough for the storage guard's probe to time out. Admission closed and webhooks were rejected until it finished.
+
+**Decision.**
+- Each retention statement deletes or updates at most a batch of rows (2,000 by default) per write transaction, and
+  repeats until a batch comes back short. The writer is released, with a short pause, between batches.
+- The statements keep their order: published outbox rows, then inbox bodies, then bodiless inbox rows, then
+  observations no outbox row refers to, then enrichment jobs and coverage gaps.
+- Every foreign key with an `ON DELETE` action has an index on its child column, and every retention query is served
+  by an index (checked with `EXPLAIN QUERY PLAN` in the tests), except the enrichment job scan, which runs in id order
+  and is ended by its `LIMIT`.
+
+**Consequences.**
+- A sweep is no longer atomic. That is safe because each row is judged on its own and the foreign-key actions run in
+  the statement that deletes the parent: a sweep stopped between batches leaves a consistent database, and the next
+  sweep continues. Rows that expire while a sweep runs may be deleted by the same sweep.
+- Webhook admission, the guard's probe and the collectors interleave with a long sweep instead of waiting for it.

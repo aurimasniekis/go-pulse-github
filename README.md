@@ -99,7 +99,7 @@ Images are on Docker Hub as [`aurimasniekis/pulse-github`](https://hub.docker.co
 Pin the image by digest and verify it first:
 
 ```sh
-gh attestation verify oci://ghcr.io/aurimasniekis/pulse-github:0.1.0 --repo aurimasniekis/go-pulse-github
+gh attestation verify oci://ghcr.io/aurimasniekis/pulse-github:0.1.1 --repo aurimasniekis/go-pulse-github
 ```
 
 The [quick start](https://aurimasniekis.github.io/go-pulse-github/guide/quick-start) walks through every step, including
@@ -146,7 +146,7 @@ The Pulse SDK requires Go 1.27.4. See [CONTRIBUTING.md](CONTRIBUTING.md).
 
 ## Status
 
-**Release 0.1.0**, the first release; every release is listed in [CHANGELOG.md](CHANGELOG.md). Verified in this
+**Release 0.1.1**; every release is listed in [CHANGELOG.md](CHANGELOG.md). Verified in this
 repository: unit and integration tests (including an embedded nats-server in
 operator mode with Pulse v0.1.7's `EVENTS` configuration and permissions, and a webhook → SQLite → SDK → JetStream run
 across a NATS outage), an end-to-end run against the real `pulsed` 0.1.7 image, and the image running read-only as
