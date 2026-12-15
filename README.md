@@ -99,7 +99,7 @@ Images are on Docker Hub as [`aurimasniekis/pulse-github`](https://hub.docker.co
 Pin the image by digest and verify it first:
 
 ```sh
-gh attestation verify oci://ghcr.io/aurimasniekis/pulse-github:0.1.0 --repo aurimasniekis/go-pulse-github
+gh attestation verify oci://ghcr.io/aurimasniekis/pulse-github:0.1.1 --repo aurimasniekis/go-pulse-github
 ```
 
 The [quick start](https://aurimasniekis.github.io/go-pulse-github/guide/quick-start) walks through every step, including
