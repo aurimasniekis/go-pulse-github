@@ -22,7 +22,7 @@ func TestMigrationsAndPragmas(t *testing.T) {
 	db := open(t)
 	ctx := context.Background()
 	v, err := db.SchemaVersion(ctx)
-	if err != nil || v != "0003_outbox_rejections" {
+	if err != nil || v != "0004_retention_indexes" {
 		t.Fatalf("schema %q %v", v, err)
 	}
 	var mode string

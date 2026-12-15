@@ -418,6 +418,7 @@ func (s *Service) retentionLoop(ctx context.Context) error {
 			return nil
 		case <-t.C:
 		}
+		start := time.Now()
 		r, err := s.DB.Sweep(ctx, s.Now(), storage.RetentionPolicy{Published: s.Cfg.Storage.Retention.Published.D(),
 			InboxProcessed: s.Cfg.Storage.Retention.InboxProcessed.D(), Observations: s.Cfg.Storage.Retention.Observations.D()})
 		if err != nil {
@@ -428,6 +429,7 @@ func (s *Service) retentionLoop(ctx context.Context) error {
 			continue
 		}
 		s.Log.Info("retention sweep", "outbox_deleted", r.Outbox, "inbox_bodies_dropped", r.InboxBodies,
-			"observations_deleted", r.Observations)
+			"inbox_deleted", r.InboxDeleted, "observations_deleted", r.Observations, "enrichment_deleted", r.Enrichment,
+			"coverage_gaps_deleted", r.CoverageGaps, "batches", r.Batches, "duration", time.Since(start).Round(time.Millisecond))
 	}
 }
