@@ -14,7 +14,7 @@
 #   /etc/pulse-github/config.yaml   configuration (mounted read-only)
 #   /run/secrets/*                  credentials (mounted read-only; never baked into the image)
 
-ARG GO_IMAGE=docker.io/library/golang:1.27.4-trixie@sha256:f18c3d73a184fb0582828510722e723b63a93f7188d11dd223d9be6f6880e65d
+ARG GO_IMAGE=docker.io/library/golang:1.27.5-trixie@sha256:0927a69e8e51ee2a7c8a9eebd81faf0dc9b363f3192a7e84f8c9b41635565f3c
 ARG RUNTIME_IMAGE=gcr.io/distroless/static-debian13:nonroot@sha256:d62067879de890a1def9da0e7766b7d20810a5e5555cef8506b752437d7a3e88
 
 FROM --platform=$BUILDPLATFORM ${GO_IMAGE} AS build
