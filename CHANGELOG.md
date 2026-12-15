@@ -15,6 +15,7 @@ versioning: [SemVer](https://semver.org/spec/v2.0.0.html), see [docs/releasing.m
 
 ### Changed
 - Bump `go-pulse` to v0.1.7 and Go to 1.27.4 (module, CI and image).
+- Bump Go to 1.27.5 (module, CI and image).
 
 ### Security
 - GO-2026-6859 (`net/http`), fixed by Go 1.27.4. Reachable: the webhook receiver is an HTTP server.
